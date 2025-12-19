@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMart 情緒便利商店</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Noto Sans TC", sans-serif;
+            background-color: #FFF9F3;
+            /* 背景米白 */
+            color: #5a4635;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, #FFB6C1 0%, #FFF9F3 100%);
+        }
+
+        h1 {
+            font-size: 48px;
+            margin: 0;
+            color: #5a4635;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            font-size: 20px;
+            color: #6d5846;
+        }
+
+        /* Section 樣式 */
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.8;
+        }
+
+        .block {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #FFE7D0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        /* 色彩代表 */
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .color-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .color-box span {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #6d5846;
+        }
+
+        /* 情緒商品展示 */
+        .shelf {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .item {
+            background: #ffffff;
+            border: 2px solid #EFD9C5;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        footer {
+            text-align: center;
+            color: #8b7d6e;
+            padding: 40px;
+            font-size: 14px;
+        }
+
+
+        .start-btn {
+            display: inline-block;
+            padding: 14px 34px;
+            background-color: #FFD166;
+            /* 橘黃 */
+            color: #5a4635;
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: 0.25s;
+        }
+
+        .start-btn:hover {
+            background-color: #FFBE3D;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>MoodMart 情緒便利商店</h1>
+        <p class="subtitle">把「心情」包裝成日用品，把「療癒」變成可以隨手取用的商品</p>
+    </header>
+
+    <section>
+        <div class="block">
+            <h2>🌟 核心概念</h2>
+            <p>
+                MoodMart 是一個以「情緒商品化」為核心概念的療癒系互動網站。
+                透過便利商店的形式，將抽象的情緒具象化、擬物化，讓使用者能以輕鬆方式理解、面對並照顧自己的心情。網站以 24 小時營業的便利商店為靈感，象徵情緒的需求隨時都能被接住。
+            </p>
+        </div>
+
+        <div class="block">
+            <h2>💛 情緒旅程流程</h2>
+            <ul>
+                <li><strong>進店 →</strong> 感到被接住</li>
+                <li><strong>逛商品 →</strong> 對某個情緒商品產生共鳴</li>
+                <li><strong>點選 →</strong> 得到微療癒</li>
+                <li><strong>寄放 →</strong> 在寄物櫃卸下心事</li>
+                <li><strong>離開 →</strong>整個正能量起來</li>
+            </ul>
+        </div>
+
+        <div style="width:100%; text-align:center; margin-top:40px;">
+            <a href="store.html" class="start-btn">Start</a>
+        </div>
+    </section>
+
+    <footer>
+        MoodMart © 2025 — 一家永遠為你開著的小店
+    </footer>
+
+</body>
+
+</html>

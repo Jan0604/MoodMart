@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMart｜情緒商品架</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Noto Sans TC", sans-serif;
+            background: #FFF9F3;
+            color: #5a4635;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, #FFD6A5 0%, #FFF9F3 100%);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .block {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #FFE7D0;
+        }
+
+        .shelf {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .item {
+            display: block;
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: .25s;
+        }
+
+        .item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 14px rgba(0,0,0,.12);
+        }
+
+        .happy { background: #FFF3C4; border: 2px solid #FFD166 }
+        .tired { background: #EFE6F7; border: 2px solid #C9B6E4 }
+        .annoyed { background: #F6E0D5; border: 2px solid #D19A7C }
+        .lonely { background: #E8F1F5; border: 2px solid #B7CEDC }
+        .angry { background: #F8D7DA; border: 2px solid #D9534F }
+        .calm { background: #E6F4F1; border: 2px solid #9FD8D1 }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .modal:target {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            text-decoration: none;
+            color: #5a4635;
+        }
+
+        .btn {
+            margin-top: 20px;
+            display: inline-block;
+            background: #FF9F1C;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+
+        .cart-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #FF9F1C;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            color: #8b7d6e;
+            padding: 40px;
+        }
+    </style>
+</head>
+
+<body id="top">
+
+<header>
+    <h1>🛒 情緒商品架</h1>
+    <p>慢慢逛，沒有一定要選什麼</p>
+</header>
+
+<section>
+        <div class="block">
+            <div class="shelf">
+
+                <a href="#productModal" class="item happy">
+                    <h3>🥤 開心汽水</h3>
+                    <p>氣泡在心裡啵啵作響，快樂不需要理由。</p>
+                </a>
+
+                <a href="#productModal" class="item tired">
+                    <h3>🍮 超累果凍</h3>
+                    <p>軟軟的什麼都不想做，今天只要撐著就好。</p>
+                </a>
+
+                <a href="#productModal" class="item annoyed">
+                    <h3>🥫 煩躁罐頭</h3>
+                    <p>把情緒封存，你可以晚點再處理。</p>
+                </a>
+
+                <a href="#productModal" class="item lonely">
+                    <h3>🍞 孤單吐司</h3>
+                    <p>你不是沒味道，只是需要陪伴。</p>
+                </a>
+
+                <a href="#productModal" class="item angry">
+                    <h3>🍿 怒氣爆米花</h3>
+                    <p>炸開的不是脾氣，是委屈。</p>
+                </a>
+
+                <a href="#productModal" class="item calm">
+                    <h3>🥛 冷靜牛奶</h3>
+                    <p>慢慢喝，世界沒有要你立刻想通。</p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+<!-- 商品彈窗 -->
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <a href="#" class="close-btn">&times;</a>
+        <h3>情緒商品</h3>
+        <p>這是一份被溫柔包裝的心情。</p>
+        <a href="#" class="btn">加入購物車</a>
+    </div>
+</div>
+
+<!-- 購物車 -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <a href="#" class="close-btn">&times;</a>
+        <h3>🛒 我的購物車</h3>
+        <p>你已經收集了一些情緒。</p>
+        <a href="#thanksModal" class="btn">確定</a>
+    </div>
+</div>
+
+<!-- 謝謝光臨 -->
+<div id="thanksModal" class="modal">
+    <div class="modal-content">
+        <h2>🤍 謝謝光臨</h2>
+        <p>希望這些情緒，能陪你一段路。</p>
+        <a href="MoodMart.html" class="btn">回到首頁</a>
+
+    </div>
+</div>
+
+<a href="#cartModal" class="cart-icon">🛒</a>
+
+<footer>MoodMart © 2025</footer>
+
+</body>
+</html>
